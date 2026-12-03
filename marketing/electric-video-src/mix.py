@@ -10,8 +10,10 @@ def load(p):
     return x.astype(np.float64)
 vo_src=load('vo_proc.wav')
 MJ=json.load(open('music.json'));mus=load(MJ['file'])[int(MJ['off']*sr):]
-ref=load('../w/music.wav');mus=mus*np.sqrt((ref**2).mean())/np.sqrt((mus[:int(48*sr)]**2).mean())
 def flt(x,kind,f,o=4):return sosfilt(butter(o,f,kind,fs=sr,output='sos'),x,axis=0)
+# phone-speaker friendly: lift mids/highs (+9 dB above ~300 Hz), tame sub bass
+hi=flt(mus,'highpass',300,2);mus=flt(mus,'highpass',45,2)+hi*(10**(9/20)-1)
+MUS_AUDIBLE_TARGET=None
 VO=np.zeros((N,2));SFX=np.zeros((N,2))
 for v in S['vo']:
     a,b=int(v['src0']*sr),int(v['src1']*sr);seg=vo_src[a:b].copy();f=int(.012*sr)
@@ -107,8 +109,11 @@ from scipy.ndimage import maximum_filter1d
 hold=maximum_filter1d(on,int(.25*sr))
 a_=1-np.exp(-1/(.07*sr));duck=lfilter([a_],[1,a_-1],hold)
 # music ducked by ~13 dB under voice, sfx by ~6 dB
-mg=10**(-10*duck/20);sg=10**(-6*duck/20)
-MUS_BASE=0.95
+mg=10**(-5*duck/20);sg=10**(-6*duck/20)
+vb=flt(VO,'highpass',300,2);mb=flt(M,'highpass',300,2)
+rr=lambda s:np.sqrt((s**2).mean()+1e-12)
+vlev=rr(vb[np.abs(VO).max(1)>.02]);mlev=rr(mb[int(hit*sr):int((END-3)*sr)])
+MUS_BASE=vlev/mlev*10**(1.5/20)   # between lines: music ~1.5 dB under voice (audible band); under voice: ~7.5 dB under
 out=VO*1.0+M*(MUS_BASE*mg)[:,None]+SFX*(0.55*sg)[:,None]
 out=flt(out,'highpass',28,2)
 out=out[:int(END*sr)]
@@ -118,5 +123,7 @@ wf.write('mix.wav',sr,(out*32767).astype(np.int16))
 def rms(x):return np.sqrt((x**2).mean()+1e-12)
 vo=VO[:int(END*sr)];mm=(M*(MUS_BASE*mg)[:,None])[:int(END*sr)]
 spk=vo.max(1)!=0
-print('VO rms dB %.1f, music under VO dB %.1f, music w/o VO dB %.1f'%(20*np.log10(rms(vo[np.abs(vo).max(1)>.02])),20*np.log10(rms(mm[duck[:len(mm)]>.9])),20*np.log10(rms(mm[duck[:len(mm)]<.05]))))
+print('MUS_BASE %.2f'%MUS_BASE);print('VO rms dB %.1f, music under VO dB %.1f, music w/o VO dB %.1f'%(20*np.log10(rms(vo[np.abs(vo).max(1)>.02])),20*np.log10(rms(mm[duck[:len(mm)]>.9])),20*np.log10(rms(mm[duck[:len(mm)]<.05]))))
 hop=sr//2;0 and print(' '.join('%.2f'%rms(out[i:i+hop]) for i in range(0,len(out)-hop,hop)))
+
+print('audible band (>300Hz): VO %.1f dB, music under VO %.1f dB, music between %.1f dB'%(20*np.log10(rr(flt(vo,'highpass',300,2)[np.abs(vo).max(1)>.02])),20*np.log10(rr(flt(mm,'highpass',300,2)[duck[:len(mm)]>.9])),20*np.log10(rr(flt(mm,'highpass',300,2)[duck[:len(mm)]<.05]))))
