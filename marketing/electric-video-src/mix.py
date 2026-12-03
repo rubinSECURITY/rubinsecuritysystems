@@ -12,7 +12,8 @@ vo_src=load('vo_proc.wav')
 MJ=json.load(open('music.json'));mus=load(MJ['file'])[int(MJ['off']*sr):]
 def flt(x,kind,f,o=4):return sosfilt(butter(o,f,kind,fs=sr,output='sos'),x,axis=0)
 # phone-speaker friendly: lift mids/highs (+9 dB above ~300 Hz), tame sub bass
-hi=flt(mus,'highpass',300,2);mus=flt(mus,'highpass',45,2)+hi*(10**(9/20)-1)
+if MJ.get('eq',True):
+    hi=flt(mus,'highpass',300,2);mus=flt(mus,'highpass',45,2)+hi*(10**(9/20)-1)
 MUS_AUDIBLE_TARGET=None
 VO=np.zeros((N,2));SFX=np.zeros((N,2))
 for v in S['vo']:
@@ -95,6 +96,7 @@ M=np.zeros((N,2));m=mus[:N] if len(mus)>=N else np.pad(mus,((0,N-len(mus)),(0,0)
 lp=flt(M,'lowpass',350,2);tt=np.arange(N)/sr
 mixk=np.clip((tt-(hit-0.6))/0.6,0,1)[:,None]   # filter opens during riser
 gk=np.where(tt<hit,0.55,1.0)[:,None]
+if not MJ.get('muffle',True):mixk=np.ones_like(mixk);gk=np.ones_like(gk)
 M=(lp*(1-mixk)+M*mixk)*gk
 # gasp dip before hit
 dip=1-0.6*np.exp(-((tt-(hit-.08))/.06)**2);M*=dip[:,None]
@@ -109,11 +111,14 @@ from scipy.ndimage import maximum_filter1d
 hold=maximum_filter1d(on,int(.25*sr))
 a_=1-np.exp(-1/(.07*sr));duck=lfilter([a_],[1,a_-1],hold)
 # music ducked by ~13 dB under voice, sfx by ~6 dB
-mg=10**(-5*duck/20);sg=10**(-6*duck/20)
+mg=10**(-7.5*duck/20);sg=10**(-6*duck/20)
 vb=flt(VO,'highpass',300,2);mb=flt(M,'highpass',300,2)
 rr=lambda s:np.sqrt((s**2).mean()+1e-12)
 vlev=rr(vb[np.abs(VO).max(1)>.02]);mlev=rr(mb[int(hit*sr):int((END-3)*sr)])
-MUS_BASE=vlev/mlev*10**(1.5/20)   # between lines: music ~1.5 dB under voice (audible band); under voice: ~7.5 dB under
+MUS_BASE=vlev/mlev*10**(4.0/20)   # between lines: music ~1.5 dB under voice (audible band); under voice: ~7.5 dB under
+# dynamic EQ: carve 1-4 kHz out of the music while the narrator speaks, so the voice stays clear
+mid=flt(M,'bandpass',[1000,4000],2);carve=(1-10**(-6*duck/20))[:,None]
+M=M-mid*carve
 out=VO*1.0+M*(MUS_BASE*mg)[:,None]+SFX*(0.55*sg)[:,None]
 out=flt(out,'highpass',28,2)
 out=out[:int(END*sr)]

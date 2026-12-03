@@ -8,7 +8,7 @@
 
 מבנה: Hook של 3.6 שניות (פחת קופץ? שקע שרוף? חצי בית בחושך?) ← פתיחת לוגו חדשה (מתג ← זרם ← הצתת הלוגו) ← 6 שירותים, כל אחד עם סצנה משלו ופס התקדמות ← "מחיר ברור לפני שמתחילים" ואזור שירות ← סיום לוגו חדש (תקע נכנס לשקע ← טבעת ניאון) עם הטלפון ולינק לוואטסאפ.
 
-שם העסק בסרטון: רובין מערכות מיגון ואבטחה (Rubin Security Systems). קריינות: ElevenLabs, הקול Nimrod (עברית), עם ניקוד על "דּוּד" כדי שיוגה נכון. המוזיקה: ydoi (Y-DO-I & Henri), מסרטון התדמית, אחרי הפרדה של הקריינות הישנה. הדרוף מסונכרן לרגע שהלוגו נדלק. המוזיקה מונמכת בכ־14 dB כשהקריין מדבר.
+המוזיקה: Y do I & Henri – DSP (המאסטר המקורי). הדרוף הגדול נוחת בדיוק כשהלוגו נדלק. כשהקריין מדבר המוזיקה יורדת מעט, ובתדרי הקול היא מפנה לו מקום, כדי שגם המוזיקה וגם הקול יישמעו ברור.
 
 ## טקסטים לפוסט
 
@@ -53,3 +53,6 @@
 - בסרטון מופיע מחיר רק בתקלות (מ־300 ש״ח כולל ביקור), כי זה המחיר שתואם את האתר ואת השוק.
 
 מקורות: [מחירון חשמלאים במידרג](https://www.midrag.co.il/Content/SectorPriceList/5), [מפסק חכם לדוד במידרג](https://www.midrag.co.il/Content/Tip/13063), [Electrical video ads for TikTok](https://fluxnote.io/guides/electrical-video-ads-for-tiktok), [Electrical ad creative statistics 2026](https://www.webtonic.io/blog/electrical-services-ad-creative-statistics), [Electrician Facebook ads examples](https://hookagency.com/blog/electrician-facebook-ads-examples/)
+
+## קרדיט
+בתיאור הפוסט כדאי להוסיף: "מוזיקה: Y do I & Henri – DSP".
