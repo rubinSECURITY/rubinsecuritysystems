@@ -105,8 +105,8 @@ from scipy.ndimage import maximum_filter1d
 hold=maximum_filter1d(on,int(.25*sr))
 a_=1-np.exp(-1/(.07*sr));duck=lfilter([a_],[1,a_-1],hold)
 # music ducked by ~13 dB under voice, sfx by ~6 dB
-mg=10**(-13*duck/20);sg=10**(-6*duck/20)
-MUS_BASE=0.60
+mg=10**(-10*duck/20);sg=10**(-6*duck/20)
+MUS_BASE=0.95
 out=VO*1.0+M*(MUS_BASE*mg)[:,None]+SFX*(0.55*sg)[:,None]
 out=flt(out,'highpass',28,2)
 out=out[:int(END*sr)]
