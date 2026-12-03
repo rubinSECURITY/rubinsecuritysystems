@@ -23,12 +23,16 @@
 > ✔️ נקודות רשת, ארון תקשורת ו־WiFi
 > מחיר ברור לפני שמתחילים. מעלה אדומים, ירושלים והסביבה.
 > 📞 050-5066185 · שלחו תמונה של התקלה בוואטסאפ
+>
+> 🎵 מוזיקה: Y do I & Henri – DSP
 
 **טיקטוק (קצר):**
 > הפחת קופץ? רובין מערכות מיגון ואבטחה, גם חשמל ותקשורת ⚡ מעלה אדומים וירושלים · 050-5066185
+> 🎵 מוזיקה: Y do I & Henri – DSP
 
 **סטטוס בוואטסאפ:**
 > רובין מערכות מיגון ואבטחה, עכשיו גם שירותי חשמל. צריכים חשמלאי? נקודה, מנורה, מפסק חכם לדוד או תקלה. שלחו לי תמונה ואחזור עם מחיר 👇
+> 🎵 מוזיקה: Y do I & Henri – DSP
 
 **האשטאגים:** #רוביןמערכותמיגוןואבטחה #RubinSecuritySystems #חשמלאי #חשמלאימוסמך #מעלהאדומים #ירושלים #חשמלאיבירושלים #מפסקחכם #דודחכם #תאורה #לוחחשמל #רשתביתית
 
@@ -55,5 +59,5 @@
 
 מקורות: [מחירון חשמלאים במידרג](https://www.midrag.co.il/Content/SectorPriceList/5), [מפסק חכם לדוד במידרג](https://www.midrag.co.il/Content/Tip/13063), [Electrical video ads for TikTok](https://fluxnote.io/guides/electrical-video-ads-for-tiktok), [Electrical ad creative statistics 2026](https://www.webtonic.io/blog/electrical-services-ad-creative-statistics), [Electrician Facebook ads examples](https://hookagency.com/blog/electrician-facebook-ads-examples/)
 
-## קרדיט
-בתיאור הפוסט כדאי להוסיף: "מוזיקה: Y do I & Henri – DSP".
+## קרדיט למוזיקה
+הקרדיט "♪ מוזיקה: Y do I & Henri – DSP" מופיע בתוך הסרטון, בתחתית מסך הסיום, וגם בכל הטקסטים לפוסטים למעלה. כדאי לתייג גם את העמוד של Y do I בפוסט, כדי שהחשיפה תגיע גם אליו.

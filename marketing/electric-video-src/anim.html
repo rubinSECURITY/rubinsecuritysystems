@@ -428,6 +428,7 @@ function outroText(c,t){
   // whatsapp + site
   const wk=seg(t,S.k.wa,S.k.wa+.4);if(wk>0){chip(c,'הצעת מחיר בוואטסאפ',t,S.k.wa,PORT?H*0.845:H*0.68,{col:'#25D366',size:44*u,x:X});
     c.save();c.globalAlpha=seg(t,S.k.wa+.3,S.k.wa+.7);txt(c,'rubinsecuritysystems.com',X,PORT?H*0.905:H*0.80,38*u,'Plex','#9fd6ff','center','ltr');c.restore()}
+  {const ck=seg(t,S.k.g0+.4,S.k.g0+.9);if(ck>0){c.save();c.globalAlpha=ck;txt(c,'♪ מוזיקה: Y do I & Henri – DSP',X,(PORT?H*0.955:H*0.905)+(1-eo(ck))*20*u,40*u,'Plex','#ffd27a','center','rtl');c.restore()}}
 }
 // ============ main draw ============
 const SC={hook:sceneHook,brand:sceneBrand,fault:sceneFault,outlet:sceneOutlet,lights:sceneLights,boiler:sceneBoiler,panel:scenePanel,net:sceneNet,area:sceneArea,outro:sceneOutro};
