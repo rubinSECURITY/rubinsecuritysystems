@@ -105,8 +105,8 @@ function hud(c,t,sKey,sk){
   const u=L.u, a=cl(seg(t,S.sc.fault[0]-.6,S.sc.fault[0]-.2))*(1-seg(t,S.sc.area[0]-.3,S.sc.area[0]));if(a<=0)return;
   c.save();c.globalAlpha=a;
   const bx=PORT?W/2:W*0.715, by=PORT?H*0.065:H*0.12;
-  c.font=`700 ${34*u}px Plex`;c.direction='rtl';const tw=c.measureText('רובין חשמל ותקשורת').width;const tot=tw+70*u;
-  logo(c,bx+tot/2-26*u,by,26*u);txt(c,'רובין חשמל ותקשורת',bx+tot/2-64*u,by,34*u,'Plex','#e8f2ff','right');
+  c.font=`700 ${34*u}px Plex`;c.direction='rtl';const tw=c.measureText('רובין מערכות מיגון ואבטחה').width;const tot=tw+70*u;
+  logo(c,bx+tot/2-26*u,by,26*u);txt(c,'רובין מערכות מיגון ואבטחה',bx+tot/2-64*u,by,34*u,'Plex','#e8f2ff','right');
   // progress segments
   const py=PORT?H*0.935:H*0.80, n=6, sw=(PORT?110:80)*u, gap=14*u, totw=n*sw+(n-1)*gap;
   for(let i=0;i<n;i++){const xx=bx+totw/2-(i+1)*sw-i*gap; // RTL: first on right
@@ -127,7 +127,7 @@ function outletFace(c,on,burn,sc=1){c.save();c.scale(sc,sc);
 function smoke(c,x,y,t,t0,n,seed){const R=mulberry(seed);c.save();for(let i=0;i<n;i++){const st=t0+R()*1.2,dt=t-st;if(dt<0)continue;const lf=1.4;const k=(dt%lf)/lf;const px=x+(R()-.5)*40+Math.sin(dt*2+i)*30*k,py=y-k*260;const r=20+k*70;c.globalAlpha=.35*(1-k)*Math.min(1,dt*3);const g=c.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba(120,120,130,.8)');g.addColorStop(1,'rgba(60,60,70,0)');c.fillStyle=g;c.fillRect(px-r,py-r,2*r,2*r)}c.restore()}
 
 function sceneHook(c,t){
-  const o=S.vo[0].t0-S.vo[0].src0; const tA=.082+o, tB=1.135+o, tC=2.162+o, tEnd=S.scenes[0][2];
+  const tA=S.k.hA, tB=S.k.hB, tC=S.k.hC, tEnd=S.scenes[0][2];
   if(t<tB){ // breaker
     const k=t-tA; c.save();
     wall(c,620,560);
@@ -156,7 +156,7 @@ function sceneHook(c,t){
   }
 }
 function hookText(c,t){
-  const o=S.vo[0].t0-S.vo[0].src0;const items=[['פחת קופץ?',.082+o,1.135+o],['שקע שרוף?',1.135+o,2.162+o],['חצי בית בחושך?',2.162+o,S.scenes[0][2]]];
+  const items=[['פחת קופץ?',S.k.hA,S.k.hB],['שקע שרוף?',S.k.hB,S.k.hC],['חצי בית בחושך?',S.k.hC,S.scenes[0][2]]];
   items.forEach(([s,a,b])=>{if(t<a||t>=b)return;const k=seg(t,a,a+.18);const sc=lerp(1.7,1,eo(k));const sh=(1-k)*14*L.u;
     c.save();c.translate(L.tx+(hash(Math.floor(t*60))-.5)*sh,L.ty+(PORT?0:-40*L.u));c.scale(sc,sc);c.globalAlpha=k;
     c.shadowColor='rgba(255,40,30,.8)';c.shadowBlur=40*L.u;txt(c,s,0,0,L.ts*1.08,'Kar','#fff');c.shadowBlur=0;
@@ -206,10 +206,10 @@ function sceneBrand(c,t,gx,gy){
 function brandText(c,t){
   const hit=S.logo_hit, o=S.vo[1].t0-S.vo[1].src0;
   if(t<hit)return;const out=S.scenes[1][2]-.3;
-  if(PORT){title(c,'רובין חשמל ותקשורת',t,hit+.05,{y:H*0.80,size:L.ts*1.0,out});
-    chip(c,'חשמלאי מוסמך · הכול בביקור אחד',t,5.362+o,H*0.885,{out});
+  if(PORT){title(c,'רובין מערכות מיגון ואבטחה',t,hit+.05,{y:H*0.79,size:L.ts*0.9,out});
+    chip(c,'גם חשמל ותקשורת · חשמלאי מוסמך',t,S.k.brandChip,H*0.895,{out});
 }
-  else{title(c,'רובין חשמל ותקשורת',t,hit+.05,{out});chip(c,'חשמלאי מוסמך · הכול בביקור אחד',t,5.362+o,L.suby,{out})}
+  else{title(c,'רובין מערכות מיגון ואבטחה',t,hit+.05,{out});chip(c,'גם חשמל ותקשורת · חשמלאי מוסמך',t,S.k.brandChip,L.suby+40*L.u,{out})}
 }
 // ---- fault: x-ray lens over wall
 function sceneFault(c,t,s0){
@@ -360,7 +360,7 @@ function sceneNet(c,t,s0){
 function sceneArea(c,t,s0){
   const o=S.vo[8].t0-S.vo[8].src0;
   // receipt / quote card
-  const k=eback(seg(t,s0,s0+.5));const cardOut=seg(t,31.62+o,31.95+o);
+  const k=eback(seg(t,s0,s0+.5));const cardOut=seg(t,S.k.p0-.1,S.k.p0+.23);
   if(cardOut<1){c.save();c.globalAlpha=1-cardOut;c.translate(0,lerp(80,0,k)-cardOut*120);c.rotate(-.04);
     rr(c,-260,-300,520,560,26);c.fillStyle='#f6f8fb';c.fill();
     txt(c,'הצעת מחיר',0,-235,52,'Plex','#0b1630');c.fillStyle=AMB;c.fillRect(-200,-195,400,6);
@@ -371,17 +371,17 @@ function sceneArea(c,t,s0){
     const sk=seg(t,s0+1.2,s0+1.4);if(sk>0){c.save();c.translate(60,170);c.rotate(-.2);c.scale(lerp(2,1,eo(sk)),lerp(2,1,eo(sk)));c.globalAlpha=(1-cardOut)*sk;c.strokeStyle='#d32f2f';c.lineWidth=7;rr(c,-170,-50,340,100,16);c.stroke();txt(c,'בלי הפתעות',0,4,52,'Kar','#d32f2f');c.restore()}
     c.restore()}
   // map radar
-  const mk=seg(t,31.62+o,32.1+o);if(mk>0){c.save();c.globalAlpha=mk;
+  const mk=seg(t,S.k.p0-.1,S.k.p0+.38);if(mk>0){c.save();c.globalAlpha=mk;
     for(let i=0;i<4;i++){c.strokeStyle=hex2(CY,.25);c.lineWidth=2;c.beginPath();c.arc(0,0,90+i*90,0,7);c.stroke()}
     const sweep=t*2;c.save();c.globalCompositeOperation='lighter';const g=c.createConicGradient?c.createConicGradient(sweep,0,0):null;if(g){g.addColorStop(0,hex2(CY,.35));g.addColorStop(.12,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,380,0,7);c.fill()}c.restore();
-    const places=[['מעלה אדומים',0,0,31.72],['ירושלים',-250,-170,32.80],['כפר אדומים',230,-150,33.35],['קדר',-210,210,33.6],['מצפה יריחו',220,200,33.85]];
-    places.forEach(([n,x,y,ts],i)=>{const pk=seg(t,ts+o,ts+o+.3);if(pk<=0)return;const e=eback(pk);c.save();c.translate(x,y);c.scale(e,e);
+    const places=[['מעלה אדומים',0,0,S.k.p0],['ירושלים',-250,-170,S.k.p1],['כפר אדומים',230,-150,S.k.p2],['קדר',-210,210,S.k.p2+.25],['מצפה יריחו',220,200,S.k.p2+.5]];
+    places.forEach(([n,x,y,ts],i)=>{const pk=seg(t,ts,ts+.3);if(pk<=0)return;const e=eback(pk);c.save();c.translate(x,y);c.scale(e,e);
       // pin
       c.fillStyle=i==0?AMB:'#fff';c.beginPath();c.arc(0,-40,22,Math.PI,0);c.lineTo(0,0);c.closePath();c.fill();c.beginPath();c.arc(0,-42,9,0,7);c.fillStyle=NAVY;c.fill();
       glow(c,0,-30,i==0?140:80,i==0?AMB:CY,.6);
       const fs=i==0?44:32;c.font=`700 ${fs}px Plex`;const tw=c.measureText(n).width;rr(c,-tw/2-16,14,tw+32,fs*1.4,fs*.7);c.fillStyle='rgba(8,18,40,.85)';c.fill();c.strokeStyle=i==0?AMB:hex2(CY,.7);c.lineWidth=3;c.stroke();txt(c,n,0,14+fs*.72,fs,'Plex','#fff');
       c.restore();
-      const d=t-ts-o;if(d>0&&d<.8){c.save();c.globalAlpha=1-d/.8;c.strokeStyle=i==0?AMB:CY;c.lineWidth=4;c.beginPath();c.arc(x,y-20,20+d*160,0,7);c.stroke();c.restore()}});
+      const d=t-ts;if(d>0&&d<.8){c.save();c.globalAlpha=1-d/.8;c.strokeStyle=i==0?AMB:CY;c.lineWidth=4;c.beginPath();c.arc(x,y-20,20+d*160,0,7);c.stroke();c.restore()}});
     c.restore()}
 }
 // ---- outro: plug -> neon logo
@@ -416,18 +416,18 @@ function sceneOutro(c,t,s0){
 function outroText(c,t){
   const hit=S.outro_hit;if(t<hit+.2)return;const o=S.vo[9].t0-S.vo[9].src0;const u=L.u;
   const X=PORT?W/2:W*0.715;
-  if(PORT){title(c,'רובין חשמל ותקשורת',t,hit+.25,{y:H*0.575,size:130*u})}else title(c,'רובין חשמל ותקשורת',t,hit+.25,{y:H*0.22,size:120*u});
-  chip(c,'חשמלאי מוסמך · חשמל ותקשורת',t,hit+.6,PORT?H*0.645:H*0.335,{size:40*u,x:X});
+  if(PORT){title(c,'רובין מערכות מיגון ואבטחה',t,hit+.25,{y:H*0.58,size:118*u})}else title(c,'רובין מערכות מיגון ואבטחה',t,hit+.25,{y:H*0.20,size:100*u});
+  chip(c,'RUBIN SECURITY SYSTEMS · חשמל ותקשורת',t,hit+.6,PORT?H*0.665:H*0.34,{size:40*u,x:X});
   // phone decode by spoken groups
-  const groups=[['050',36.202],['506',37.762],['6185',39.082]];const py=PORT?H*0.745:H*0.50;const fs=(PORT?118:104)*u;
+  const groups=[['050',S.k.g0],['506',S.k.g1],['6185',S.k.g2]];const py=PORT?H*0.745:H*0.50;const fs=(PORT?118:104)*u;
   c.font=`700 ${fs}px Mono`;const full='050-506-6185';const fw=c.measureText(full).width;
   // panel
-  const pk=seg(t,36.0+o,36.3+o);if(pk>0){c.save();c.globalAlpha=pk;rr(c,X-fw/2-50*u,py-fs*.85,fw+100*u,fs*1.7,fs*.4);c.fillStyle='rgba(8,18,40,.85)';c.fill();c.lineWidth=4*u;c.strokeStyle=AMB;c.stroke();glow(c,X,py,fw*.7,AMB,.15*pk);c.restore()}
-  let s='';groups.forEach(([g,ts],i)=>{const tt=ts+o;let part='';for(let j=0;j<g.length;j++){const tj=tt+j*.12;if(t<tj)part+=' ';else if(t<tj+.14)part+=String(Math.floor(hash(Math.floor(t*40)+j*7+i*3)*10));else part+=g[j]}s+=part+(i<2?(t>tt+.3?'-':' '):'')});
+  const pk=seg(t,S.k.g0-.2,S.k.g0+.1);if(pk>0){c.save();c.globalAlpha=pk;rr(c,X-fw/2-50*u,py-fs*.85,fw+100*u,fs*1.7,fs*.4);c.fillStyle='rgba(8,18,40,.85)';c.fill();c.lineWidth=4*u;c.strokeStyle=AMB;c.stroke();glow(c,X,py,fw*.7,AMB,.15*pk);c.restore()}
+  let s='';groups.forEach(([g,ts],i)=>{const tt=ts;let part='';for(let j=0;j<g.length;j++){const tj=tt+j*.12;if(t<tj)part+=' ';else if(t<tj+.14)part+=String(Math.floor(hash(Math.floor(t*40)+j*7+i*3)*10));else part+=g[j]}s+=part+(i<2?(t>tt+.3?'-':' '):'')});
   if(pk>0){c.save();c.shadowColor=hex2(AMB,.8);c.shadowBlur=24*u;txt(c,s,X,py+fs*.05,fs,'Mono','#fff','center','ltr');c.restore()}
   // whatsapp + site
-  const wk=seg(t,40.4+o,40.8+o);if(wk>0){chip(c,'הצעת מחיר בוואטסאפ',t,40.4+o,PORT?H*0.845:H*0.68,{col:'#25D366',size:44*u,x:X});
-    c.save();c.globalAlpha=seg(t,40.7+o,41.1+o);txt(c,'rubinsecuritysystems.com',X,PORT?H*0.905:H*0.80,38*u,'Plex','#9fd6ff','center','ltr');c.restore()}
+  const wk=seg(t,S.k.wa,S.k.wa+.4);if(wk>0){chip(c,'הצעת מחיר בוואטסאפ',t,S.k.wa,PORT?H*0.845:H*0.68,{col:'#25D366',size:44*u,x:X});
+    c.save();c.globalAlpha=seg(t,S.k.wa+.3,S.k.wa+.7);txt(c,'rubinsecuritysystems.com',X,PORT?H*0.905:H*0.80,38*u,'Plex','#9fd6ff','center','ltr');c.restore()}
 }
 // ============ main draw ============
 const SC={hook:sceneHook,brand:sceneBrand,fault:sceneFault,outlet:sceneOutlet,lights:sceneLights,boiler:sceneBoiler,panel:scenePanel,net:sceneNet,area:sceneArea,outro:sceneOutro};
@@ -444,7 +444,7 @@ function draw(t){
   // camera: slow push + shake
   const dt=t-s0; let zoom=1+dt*.012, shx=0, shy=0;
   const hits=[S.logo_hit,S.outro_hit];hits.forEach(h=>{const d=t-h;if(d>0&&d<.6){const a=26*Math.exp(-d*7)*L.u;shx+=(hash(Math.floor(t*60))-.5)*a*2;shy+=(hash(Math.floor(t*60)+3)-.5)*a*2}});
-  if(key=='hook'){const o=S.vo[0].t0-S.vo[0].src0;[.38+o-.3+.3,1.43,2.46].forEach(h=>{const d=t-h;if(d>0&&d<.4){const a=18*Math.exp(-d*9)*L.u;shx+=(hash(Math.floor(t*60))-.5)*a*2;shy+=(hash(Math.floor(t*60)+9)-.5)*a*2}})}
+  if(key=='hook'){[S.k.hA,S.k.hB,S.k.hC].forEach(h=>{const d=t-h;if(d>0&&d<.4){const a=18*Math.exp(-d*9)*L.u;shx+=(hash(Math.floor(t*60))-.5)*a*2;shy+=(hash(Math.floor(t*60)+9)-.5)*a*2}})}
   const enter=eo(seg(t,s0,s0+.35));const sl=(1-enter)*(['hook','brand','outro'].includes(key)?0:-160*L.u);
   c.save();c.translate(L.sx+shx+sl,L.sy+shy);c.scale(L.sc*zoom*(key=='brand'||key=='outro'?1:lerp(.9,1,enter)),L.sc*zoom*(key=='brand'||key=='outro'?1:lerp(.9,1,enter)));
   if(key=='outro'&&!PORT){}

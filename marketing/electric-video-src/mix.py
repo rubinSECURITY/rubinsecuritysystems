@@ -52,7 +52,7 @@ def blip(f,d=.08):t=T(d);return np.sin(2*np.pi*f*t)*env(d,.002,40)
 sc={s[0]:(s[1],s[2]) for s in S['scenes']}
 o0=S['vo'][0]['t0']-S['vo'][0]['src0']
 # --- hook
-tA,tB,tC=.082+o0,1.135+o0,2.162+o0
+K=S['k'];tA,tB,tC=K['hA'],K['hB'],K['hC']
 put(click(1.5,800)+0,tA+.25,.9);put(boom(.6,90,40),tA+.28,.7);put(zap(.6,1),tA+.3,.45,.3);put(crackle(.6,90,2),tA+.3,.6)
 for j in range(4):put(zap(.25,10+j),tB+.1+j*.22,.35,(-.3 if j%2 else .3))
 put(crackle(.9,70,3),tB+.05,.5)
@@ -79,13 +79,13 @@ put(click(1.5,1500),a+2.0,.5);put(bell(1318,1.8)+bell(1975,1.8)*.7,a+2.3,.16)
 a=sc['net'][0]
 for i in range(10):put(blip(2000+(i%4)*300,.05),a+.4+i*.17,.10,(i%3-1)/2)
 a=sc['area'][0];o8=S['vo'][8]['t0']-S['vo'][8]['src0'];put(boom(.4,110,60),a+1.2,.6);put(click(2,300),a+1.2,.5)
-for ts in [31.72,32.80,33.35,33.6,33.85]:put(blip(1200,.12),ts+o8,.15)
+for ts in [K['p0'],K['p1'],K['p2'],K['p2']+.25,K['p2']+.5]:put(blip(1200,.12),ts,.15)
 # outro
 a=sc['outro'][0];ho=S['outro_hit'];put(whoosh(ho-a+.1),a,.3);put(click(2.5,300),ho,1.);put(boom(2.6,150,32),ho,1.0);put(zap(.7,33),ho,.4);put(crackle(.6,150,9),ho,.4)
 for i,f in enumerate([659,988,1318,1976,2637]):put(bell(f,3),ho+.03+i*.06,.11,(i-2)/2)
 o9=S['vo'][9]['t0']-S['vo'][9]['src0']
-for g in [36.202,37.762,39.082]:
-    for j in range(3):put(blip(1800+j*200,.04),g+o9+j*.12,.07)
+for g in [K['g0'],K['g1'],K['g2']]:
+    for j in range(3):put(blip(1800+j*200,.04),g+j*.12,.07)
 # --- music: muffled in hook, opens at logo hit
 M=np.zeros((N,2));m=mus[:N] if len(mus)>=N else np.pad(mus,((0,N-len(mus)),(0,0)));M[:len(m)]=m
 lp=flt(M,'lowpass',350,2);tt=np.arange(N)/sr
@@ -117,4 +117,4 @@ def rms(x):return np.sqrt((x**2).mean()+1e-12)
 vo=VO[:int(END*sr)];mm=(M*(MUS_BASE*mg)[:,None])[:int(END*sr)]
 spk=vo.max(1)!=0
 print('VO rms dB %.1f, music under VO dB %.1f, music w/o VO dB %.1f'%(20*np.log10(rms(vo[np.abs(vo).max(1)>.02])),20*np.log10(rms(mm[duck[:len(mm)]>.9])),20*np.log10(rms(mm[duck[:len(mm)]<.05]))))
-hop=sr//2;print(' '.join('%.2f'%rms(out[i:i+hop]) for i in range(0,len(out)-hop,hop)))
+hop=sr//2;0 and print(' '.join('%.2f'%rms(out[i:i+hop]) for i in range(0,len(out)-hop,hop)))
