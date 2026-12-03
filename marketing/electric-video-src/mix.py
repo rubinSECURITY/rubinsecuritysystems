@@ -8,7 +8,9 @@ def load(p):
     r,x=wf.read(p)
     if x.dtype==np.int16:x=x/32768.
     return x.astype(np.float64)
-vo_src=load('vo_proc.wav');mus=load('../w/music.wav')
+vo_src=load('vo_proc.wav')
+MJ=json.load(open('music.json'));mus=load(MJ['file'])[int(MJ['off']*sr):]
+ref=load('../w/music.wav');mus=mus*np.sqrt((ref**2).mean())/np.sqrt((mus[:int(48*sr)]**2).mean())
 def flt(x,kind,f,o=4):return sosfilt(butter(o,f,kind,fs=sr,output='sos'),x,axis=0)
 VO=np.zeros((N,2));SFX=np.zeros((N,2))
 for v in S['vo']:
