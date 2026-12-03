@@ -115,7 +115,7 @@ mg=10**(-7.5*duck/20);sg=10**(-6*duck/20)
 vb=flt(VO,'highpass',300,2);mb=flt(M,'highpass',300,2)
 rr=lambda s:np.sqrt((s**2).mean()+1e-12)
 vlev=rr(vb[np.abs(VO).max(1)>.02]);mlev=rr(mb[int(hit*sr):int((END-3)*sr)])
-MUS_BASE=vlev/mlev*10**(4.0/20)   # between lines: music ~1.5 dB under voice (audible band); under voice: ~7.5 dB under
+MUS_BASE=vlev/mlev*10**(1.0/20)   # between lines: music ~1.5 dB under voice (audible band); under voice: ~7.5 dB under
 # dynamic EQ: carve 1-4 kHz out of the music while the narrator speaks, so the voice stays clear
 mid=flt(M,'bandpass',[1000,4000],2);carve=(1-10**(-6*duck/20))[:,None]
 M=M-mid*carve
